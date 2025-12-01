@@ -1,0 +1,30 @@
+<div class="parent">
+  <div class="card">
+    <div class="title">
+      <h1>Login</h1>
+    </div>
+    <div class="form">
+      <form [formGroup]="loginForm">
+        <input type="email" placeholder="Enter Email" formControlName="email"><br>
+        <div *ngIf="
+            loginForm.get('email')?.touched &&
+            loginForm.get('email')?.invalid
+          ">
+          <p *ngIf="loginForm.get('email')?.errors?.['required']">Email is required</p>
+          <p *ngIf="loginForm.get('email')?.errors?.['email']">please enter correct email address</p>
+        </div>
+        <input type="password" placeholder="Enter Password" formControlName="password"><br>
+        <div *ngIf="
+            loginForm.get('password')?.touched &&
+            loginForm.get('password')?.invalid
+          ">
+          <p *ngIf="loginForm.get('password')?.errors?.['required']">Password is required</p>
+          <p *ngIf="loginForm.get('password')?.errors?.['pattern']">password should be A-Z, a-Z and 0-9</p>
+        </div>
+        <button class="btn btn-primary" (click)="login()">Login</button>
+        <pre>New User? <h6 routerLink="/register">Register</h6></pre>
+      </form>
+    </div>
+  </div>
+
+</div>

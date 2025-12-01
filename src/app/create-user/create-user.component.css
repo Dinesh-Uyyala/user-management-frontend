@@ -1,0 +1,17 @@
+.parent{
+  width: 100%;
+  height:100%;
+  background-color: gray;
+  display:flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+input{
+  margin-bottom: 10px;
+  border-radius: 14px;
+  outline: 0px;
+}
+p{
+  color: red;
+}

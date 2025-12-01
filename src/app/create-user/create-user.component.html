@@ -1,0 +1,46 @@
+<div class="parent">
+  <div class="card">
+    <div class="title">
+      <h1>Add User</h1>
+    </div>
+    <div class="form">
+      <form [formGroup]="registerForm">
+        <input type="text" placeholder="Enter Name" formControlName="name"><br>
+        <div *ngIf="registerForm.get('name')?.touched && registerForm.get('name')?.invalid">
+          <p *ngIf="registerForm.get('name')?.errors?.['required']">Name is required</p>
+          <p *ngIf="registerForm.get('name')?.errors?.['minlength']">Name should be minimum 6 characters</p>
+          <p *ngIf="registerForm.get('name')?.errors?.['maxlength']">Name should be maximum 12 characters</p>
+        </div>
+        <input
+          type="email"
+          placeholder="Enter Email"
+          formControlName="email"
+        /><br />
+        <div
+          *ngIf="
+            registerForm.get('email')?.touched &&
+            registerForm.get('email')?.invalid
+          "
+        >
+          <p *ngIf="registerForm.get('email')?.errors?.['required']">Email is required</p>
+          <p *ngIf="registerForm.get('email')?.errors?.['email']">please enter correct email address</p>
+        </div>
+        <input
+          type="password"
+          placeholder="Enter Password"
+          formControlName="password"
+        /><br />
+        <div
+          *ngIf="
+            registerForm.get('password')?.touched &&
+            registerForm.get('password')?.invalid
+          "
+        >
+          <p *ngIf="registerForm.get('password')?.errors?.['required']">Password is required</p>
+          <p *ngIf="registerForm.get('password')?.errors?.['pattern']">password should be A-Z, a-Z and 0-9</p>
+        </div>
+        <button class="btn btn-primary" (click)="register()">Add User</button>
+      </form>
+    </div>
+  </div>
+</div>

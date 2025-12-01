@@ -1,0 +1,20 @@
+<h1>Users List</h1>
+<button class="btn btn-primary" [routerLink]="['/dashboard/create-user']" routerLinkActive="router-link-active" >Add User</button>
+<table class="table table-success">
+  <thead>
+    <tr>
+      <th>S. No</th>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let user of users;let i=index">
+      <td>{{i+1}}</td>
+      <td>{{user.id}}</td>
+      <td>{{user.name}}</td>
+      <td>{{user.email}}</td>
+    </tr>
+  </tbody>
+</table>

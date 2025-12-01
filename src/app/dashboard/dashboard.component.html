@@ -1,0 +1,15 @@
+<div class="parent">
+  <div class="left">
+    <h1>Dashboard</h1>
+    <h3 *ngIf="adminLoggedIn" routerLink="/dashboard/users-list">Users List</h3>
+    <h3 *ngIf="adminLoggedIn" routerLink="/dashboard/create-user">Create User</h3>
+    <h3 routerLink="/dashboard/profile">Profile</h3>
+    <h3 class="btn btn-danger" (click)="logout()">Logout</h3>
+  </div>
+  <div class="right">
+    <!-- <div *ngIf="!adminLoggedIn">
+      <h3>welcome User</h3>
+    </div> -->
+    <router-outlet></router-outlet>
+  </div>
+</div>
